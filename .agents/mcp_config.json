@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pdf_folder_example": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./sample_data"],
+      "env": {}
+    }
+  }
+}
+

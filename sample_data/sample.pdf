@@ -1,0 +1,90 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 538 >>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+16 TL
+(DigestPDF Demo Brief: Campus Energy Dashboard) Tj T*
+T*
+(Page 1 - Project Overview) Tj T*
+(The Campus Energy Dashboard tracks real-time electricity and solar output) Tj T*
+(across six academic buildings to help facilities teams cut peak demand.) Tj T*
+(Target MVP milestone deadline: March 15, 2027 \(pilot rollout in Building B\).) Tj T*
+(Sponsor: Sustainability Operations Office \(read-only telemetry access only\).) Tj T*
+(Budget ceiling: $18,000 for sensor gateways and cloud alerting credits.) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 501 >>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+16 TL
+(Page 2 - Key Definitions and API Metric) Tj T*
+(Peak Load Factor \(PLF\): Ratio of average load to maximum 15-minute load.) Tj T*
+(Smart Meter Gateway \(SMG\): Edge device publishing MQTT readings every 60s.) Tj T*
+(Telemetry API SLA Metric: 99.5% uptime with p95 ingestion latency under 250 ms.) Tj T*
+(Data Retention Policy: Raw 1-minute samples retained for 90 days; hourly rollups) Tj T*
+(retained for 3 years to support semester-over-semester benchmarking.) Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 592 >>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+16 TL
+(Page 3 - Risks and Action Items) Tj T*
+(Risk 1: Intermittent Wi-Fi in older basements may drop gateway readings.) Tj T*
+(Mitigation: Buffer up to 24 hours of readings in local flash before retry.) Tj T*
+(Risk 2: Unlabeled circuit breakers can delay sensor commissioning.) Tj T*
+T*
+(Action Items:) Tj T*
+(1. Facilities team to verify Building B breaker maps by February 10, 2027.) Tj T*
+(2. Engineering team to complete p95 load test under 250 ms by February 28, 2027.) Tj T*
+(3. Publish pilot readiness report to Sustainability Office by March 8, 2027.) Tj T*
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000203 00000 n 
+0000000329 00000 n 
+0000000918 00000 n 
+0000001044 00000 n 
+0000001596 00000 n 
+0000001722 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+2365
+%%EOF

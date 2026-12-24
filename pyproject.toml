@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digestpdf"
+version = "0.1.0"
+description = "Antigravity-native, read-only PDF summarizer and citation agent."
+requires-python = ">=3.13"
+dependencies = [
+    "google-genai",
+    "pypdf>=7.4.2",
+    "pydantic>=2.7",
+    "langgraph>=1.3.6",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+local = [
+    "fastembed==0.10.0",
+    "chromadb",
+]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+

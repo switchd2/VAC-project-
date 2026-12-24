@@ -1,0 +1,4 @@
+# Optional Track B offline RAG extras (ONNX CPU, no PyTorch)
+fastembed==0.10.0
+chromadb
+
