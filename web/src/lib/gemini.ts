@@ -153,9 +153,9 @@ export async function summarizePdfWithGemini(params: {
       | { type: "document"; data?: string; uri?: string; mime_type: "application/pdf" }
       | { type: "text"; text: string }
     > = [
-      documentBlock,
-      { type: "text", text: prompt },
-    ];
+        documentBlock,
+        { type: "text", text: prompt },
+      ];
 
     const backoffs = [1000, 3000];
     let schemaRetried = false;
@@ -169,11 +169,14 @@ export async function summarizePdfWithGemini(params: {
           const interaction = await ai.interactions.create({
             model,
             input: currentInput,
-            response_format: schema,
-            response_mime_type: "application/json",
+            response_format: {
+              type: "text",
+              mime_type: "application/json",
+            },
           });
 
-          const textFromOutputs = (interaction.outputs ?? [])
+          const textFromOutputs = (interaction.steps ?? [])
+            .flatMap((step) => (step.type === "model_output" ? (step.content ?? []) : []))
             .filter(
               (block): block is { type: "text"; text: string } =>
                 block.type === "text" && typeof block.text === "string"
@@ -217,8 +220,7 @@ export async function summarizePdfWithGemini(params: {
           continue;
         }
         throw new Error(
-          `Gemini returned JSON that failed PdfSummary validation after retry: ${
-            validationErr instanceof Error ? validationErr.message : String(validationErr)
+          `Gemini returned JSON that failed PdfSummary validation after retry: ${validationErr instanceof Error ? validationErr.message : String(validationErr)
           }`
         );
       }
