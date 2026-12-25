@@ -172,6 +172,7 @@ export async function summarizePdfWithGemini(params: {
             response_format: {
               type: "text",
               mime_type: "application/json",
+              schema,
             },
           });
 

@@ -31,6 +31,17 @@ interface UploadPanelProps {
 
 type TabMode = "upload" | "import";
 
+async function readJsonResponse<T>(response: Response): Promise<T | null> {
+  const text = await response.text();
+  if (!text) return null;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    const snippet = text.replace(/\s+/g, " ").trim().slice(0, 240);
+    throw new Error(`Server returned HTTP ${response.status} (non-JSON): ${snippet}`);
+  }
+}
+
 export function UploadPanel({
   onSuccess,
   onClose,
@@ -129,13 +140,15 @@ export function UploadPanel({
         }),
       });
 
-      const payload = (await response.json()) as {
+      const payload = await readJsonResponse<{
         item?: SummaryRecord;
         error?: string;
-      };
+      }>(response);
 
-      if (!response.ok || !payload.item) {
-        throw new Error(payload.error ?? "Failed to summarize PDF.");
+      if (!response.ok || !payload?.item) {
+        throw new Error(
+          payload?.error ?? `Failed to summarize PDF (HTTP ${response.status}).`
+        );
       }
 
       setFile(null);
@@ -182,13 +195,15 @@ export function UploadPanel({
         }),
       });
 
-      const payload = (await response.json()) as {
+      const payload = await readJsonResponse<{
         item?: SummaryRecord;
         error?: string;
-      };
+      }>(response);
 
-      if (!response.ok || !payload.item) {
-        throw new Error(payload.error ?? "Failed to import summary JSON.");
+      if (!response.ok || !payload?.item) {
+        throw new Error(
+          payload?.error ?? `Failed to import summary JSON (HTTP ${response.status}).`
+        );
       }
 
       setJsonFile(null);
